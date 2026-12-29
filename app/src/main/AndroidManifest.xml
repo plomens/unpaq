@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Catalogue + pack downloads. Offline-first: nothing else touches the network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- PolyQon declares this signature-level permission; the family cert grants it. Needed to
+         read its theme provider and to receive its PACK_* / THEME_* broadcasts. -->
+    <uses-permission android:name="com.polyqon.app.permission.THEME" />
+
+    <!-- Package visibility (Android 11+): the store asks which suite apps can receive a pack.
+         Without this, queryIntentActivities() returns nothing and every Apply button hides. -->
+    <queries>
+        <package android:name="com.polyqon.app" />
+        <package android:name="com.polyqon.xposed" />
+        <package android:name="com.unbolt.hub" />
+        <package android:name="com.unbolt.manager" />
+        <package android:name="com.unbolt.home" />
+        <package android:name="com.unbolt.dev" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="content" android:mimeType="application/zip" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Unpaq">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+            android:theme="@style/Theme.Unpaq">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- unpaq://pack/<id> — a pack can be linked from the site or from another app. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="unpaq" android:host="pack" />
+            </intent-filter>
+        </activity>
+
+        <!-- A .ubpack shared from Dev, a file manager or another phone lands in the library.
+             The importer validates the archive before it is stored; nothing is applied here. -->
+        <activity
+            android:name=".PackOpenActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/zip" />
+                <data android:scheme="content" android:mimeType="application/octet-stream" />
+                <data android:scheme="file" android:mimeType="application/zip" />
+                <data android:scheme="file" android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <!-- Dev's export shares the archive as a stream. Only archive types are accepted:
+                 matching every mime type would put Unpaq in the share sheet for photos and text. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+        </activity>
+
+        <!-- Hands a stored pack to a host as a content:// URI. Not exported: only this app reads. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.unbolt.unpaq.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Multi-app eventing: learn what the suite did with a pack. PolyQon sends these with its
+             signature permission, so the receiver names it; no-throw by contract. -->
+        <receiver
+            android:name=".SuiteEventReceiver"
+            android:exported="true"
+            android:permission="com.polyqon.app.permission.THEME">
+            <intent-filter>
+                <action android:name="com.polyqon.app.action.PACK_APPLIED" />
+                <action android:name="com.polyqon.app.action.PACK_REMOVED" />
+                <action android:name="com.polyqon.app.action.THEME_CHANGED" />
+                <action android:name="com.polyqon.app.action.THEME_RESET" />
+                <action android:name="com.unbolt.unpaq.action.PACK_INSTALLED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

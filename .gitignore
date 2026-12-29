@@ -1,0 +1,16 @@
+build/
+dist/
+__pycache__/
+*.py[cod]
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+keystore.properties
+*.apk
+*.aab
+*.idsig
+*.deb
+*.log
+.DS_Store

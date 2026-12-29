@@ -1,0 +1,32 @@
+Unbolt Packs
+Copyright 2026, Unbolt Inc.
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. The full text is in LICENSE.
+
+Bundled assets
+--------------
+| Asset                    | Origin                                      | Licence        |
+| spec/UBPACK.md           | Unbolt Design Pack spec v1 (frozen 2026-11-29) | GPL-3.0-or-later |
+| spec/objects.json        | Unbolt design object registry                | GPL-3.0-or-later |
+| spec/pack-keys.json      | Public keys the suite trusts for pack signatures | — (key material) |
+| catalogue.json           | Suite site pack catalogue (offline snapshot) | GPL-3.0-or-later |
+
+Design packs downloaded at runtime
+----------------------------------
+A `.ubpack` is data: colours, geometry, motion and asset files. It contains no
+code path, and this app refuses archives that carry executable content. Pack
+authors hold the copyright in their packs; the licence each pack declares is in
+its `manifest.json` and is shown in the pack's detail screen.
+
+What this app does not do
+-------------------------
+It does not write into another app's private storage, does not bypass Android's
+package model, and does not install anything without a user action. Packs are
+handed to a host's own `PackImportActivity` through a `content://` URI with a
+one-shot read grant.

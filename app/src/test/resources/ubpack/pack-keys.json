@@ -1,0 +1,6 @@
+{
+  "comment": "Public keys the suite trusts for design packs. The private half is never in this repo; see tools/ubpack_sign.py keygen and spec/UBPACK.md section 6.",
+  "keys": {
+    "unbolt-2026": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2dg/wkzXuh9IJ41TuRFPc9oWKuW7clBkuCOaiBen+er8UEmtLu1bFKmsEFvRA5kPNJh1J+8m2h1mTtWUGEWocg=="
+  }
+}

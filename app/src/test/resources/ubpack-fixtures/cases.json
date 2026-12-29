@@ -1,0 +1,122 @@
+[
+  {
+    "file": "case-00-ok.ubpack",
+    "name": "clean baseline",
+    "expect": "OK",
+    "kind": "validate"
+  },
+  {
+    "file": "case-01-e_prop_unknown.ubpack",
+    "name": "unknown prop",
+    "expect": "E_PROP_UNKNOWN",
+    "kind": "validate"
+  },
+  {
+    "file": "case-02-e_num_range.ubpack",
+    "name": "corner out of range",
+    "expect": "E_NUM_RANGE",
+    "kind": "validate"
+  },
+  {
+    "file": "case-03-e_object_host.ubpack",
+    "name": "undeclared host object",
+    "expect": "E_OBJECT_HOST",
+    "kind": "validate"
+  },
+  {
+    "file": "case-04-e_object_unknown.ubpack",
+    "name": "unknown object",
+    "expect": "E_OBJECT_UNKNOWN",
+    "kind": "validate"
+  },
+  {
+    "file": "case-05-e_gradient_order.ubpack",
+    "name": "bad gradient order",
+    "expect": "E_GRADIENT_ORDER",
+    "kind": "validate"
+  },
+  {
+    "file": "case-06-e_color_token.ubpack",
+    "name": "unknown colour token",
+    "expect": "E_COLOR_TOKEN",
+    "kind": "validate"
+  },
+  {
+    "file": "case-07-e_color_format.ubpack",
+    "name": "bad hex colour",
+    "expect": "E_COLOR_FORMAT",
+    "kind": "validate"
+  },
+  {
+    "file": "case-08-e_token_key.ubpack",
+    "name": "unknown token key",
+    "expect": "E_TOKEN_KEY",
+    "kind": "validate"
+  },
+  {
+    "file": "case-09-e_executable.ubpack",
+    "name": "executable payload",
+    "expect": "E_EXECUTABLE",
+    "kind": "validate"
+  },
+  {
+    "file": "case-10-e_zip_path.ubpack",
+    "name": "path traversal",
+    "expect": "E_ZIP_PATH",
+    "kind": "validate"
+  },
+  {
+    "file": "case-11-e_asset_hash.ubpack",
+    "name": "asset hash mismatch",
+    "expect": "E_ASSET_HASH",
+    "kind": "validate"
+  },
+  {
+    "file": "case-12-e_object_missing.ubpack",
+    "name": "declared object has no file",
+    "expect": "E_OBJECT_MISSING",
+    "kind": "validate"
+  },
+  {
+    "file": "case-13-e_schema.ubpack",
+    "name": "wrong schema",
+    "expect": "E_SCHEMA",
+    "kind": "validate"
+  },
+  {
+    "file": "case-14-e_asset_undeclared.ubpack",
+    "name": "undeclared asset",
+    "expect": "E_ASSET_UNDECLARED",
+    "kind": "validate"
+  },
+  {
+    "file": "case-15-e_hosts.ubpack",
+    "name": "unknown host",
+    "expect": "E_HOSTS",
+    "kind": "validate"
+  },
+  {
+    "file": "sig-00.ubpack",
+    "name": "signed pack",
+    "expect": "signed by",
+    "exit": 0,
+    "kind": "signature",
+    "keys": "selftest-keys.json"
+  },
+  {
+    "file": "sig-01.ubpack",
+    "name": "signature over edited file",
+    "expect": "E_SIG",
+    "exit": 1,
+    "kind": "signature",
+    "keys": "selftest-keys.json"
+  },
+  {
+    "file": "sig-02.ubpack",
+    "name": "signature from an unknown key",
+    "expect": "unverified",
+    "exit": 0,
+    "kind": "signature",
+    "keys": "selftest-keys.json"
+  }
+]

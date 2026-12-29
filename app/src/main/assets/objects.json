@@ -1,0 +1,1087 @@
+{
+  "schema": "ubpack-registry/1",
+  "version": 1,
+  "note": "Object registry: the single list of every designable object in the suite. A workspace in Unbolt Dev Beta is generated from this file, never hand-written per screen. Adding an object means one row here plus one renderer branch in each host that claims it.",
+  "limits": {
+    "packBytes": 16777216,
+    "assetsBytes": 12582912,
+    "assetFiles": 64,
+    "packName": 64,
+    "packDescription": 400,
+    "note": "Hard caps enforced by tools/ubpack.py. Exceeding any cap is a validation error, not a warning."
+  },
+  "hosts": {
+    "polyqon-app": {
+      "label": "PolyQon app (WebView)",
+      "family": "android",
+      "renderer": "js"
+    },
+    "polyqon-module": {
+      "label": "PolyQon module (SystemUI)",
+      "family": "android",
+      "renderer": "java",
+      "safety": "bootloop-guard"
+    },
+    "unbolt-hub": {
+      "label": "Unbolt Hub",
+      "family": "android",
+      "renderer": "compose+webview"
+    },
+    "unbolt-manager": {
+      "label": "Unbolt Manager",
+      "family": "android",
+      "renderer": "compose"
+    },
+    "unbolt-home": {
+      "label": "Unbolt Home",
+      "family": "android",
+      "renderer": "compose+launcher"
+    },
+    "unbolt-desktop": {
+      "label": "Unbolt desktop family",
+      "family": "desktop",
+      "renderer": "qt"
+    }
+  },
+  "props": {
+    "fill": {
+      "type": "color",
+      "doc": "Flat fill. Accepts a token reference like @surface or an #RRGGBB / #AARRGGBB literal."
+    },
+    "fillAlpha": {
+      "type": "number",
+      "min": 0,
+      "max": 1
+    },
+    "gradient": {
+      "type": "gradient",
+      "doc": "2-6 stops; linear only, angle supplied separately. Angular/radial are deliberately not in v1."
+    },
+    "gradientAngle": {
+      "type": "number",
+      "min": 0,
+      "max": 360
+    },
+    "corner": {
+      "type": "number",
+      "min": 0,
+      "max": 48,
+      "doc": "Corner radius in dp. The host multiplies by the user's shape scale."
+    },
+    "borderColor": {
+      "type": "color"
+    },
+    "borderAlpha": {
+      "type": "number",
+      "min": 0,
+      "max": 1
+    },
+    "borderWidth": {
+      "type": "number",
+      "min": 0,
+      "max": 4
+    },
+    "shadow": {
+      "type": "number",
+      "min": 0,
+      "max": 24,
+      "doc": "Elevation in dp."
+    },
+    "padding": {
+      "type": "number",
+      "min": 0,
+      "max": 32
+    },
+    "gap": {
+      "type": "number",
+      "min": 0,
+      "max": 24
+    },
+    "iconSize": {
+      "type": "number",
+      "min": 0,
+      "max": 96
+    },
+    "labelAlign": {
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ]
+    },
+    "order": {
+      "type": "slots"
+    },
+    "font": {
+      "type": "font",
+      "doc": "A bundled font asset (assets/fonts/*.ttf|otf) or one of the family fonts."
+    },
+    "fontSize": {
+      "type": "number",
+      "min": 8,
+      "max": 96
+    },
+    "fontWeight": {
+      "type": "number",
+      "min": 100,
+      "max": 900,
+      "step": 100
+    },
+    "letterSpacing": {
+      "type": "number",
+      "min": -2,
+      "max": 8
+    },
+    "textGradient": {
+      "type": "gradient",
+      "doc": "Text fill gradient; replaces the font colour, keeps the glyphs."
+    },
+    "shape": {
+      "type": "enum",
+      "values": [
+        "circle",
+        "squircle",
+        "rounded",
+        "square",
+        "teardrop",
+        "hexagon"
+      ]
+    },
+    "iconScale": {
+      "type": "number",
+      "min": 0.4,
+      "max": 1.2
+    },
+    "monochrome": {
+      "type": "boolean"
+    },
+    "glyph": {
+      "type": "asset",
+      "kind": "image"
+    },
+    "background": {
+      "type": "asset",
+      "kind": "image"
+    },
+    "tint": {
+      "type": "color"
+    },
+    "blur": {
+      "type": "number",
+      "min": 0,
+      "max": 48
+    },
+    "opacity": {
+      "type": "number",
+      "min": 0,
+      "max": 1
+    },
+    "animate": {
+      "type": "enum",
+      "values": [
+        "none",
+        "fade",
+        "slide",
+        "spring"
+      ]
+    },
+    "trackHeight": {
+      "type": "number",
+      "min": 2,
+      "max": 24
+    },
+    "thumbSize": {
+      "type": "number",
+      "min": 8,
+      "max": 40
+    },
+    "qmgLoop": {
+      "type": "asset",
+      "kind": "qmg",
+      "doc": "Loop part of a boot animation. Missing loop is a boot risk, so this is required whenever the pack claims bootanim."
+    }
+  },
+  "objects": {
+    "polyqon.app.card": {
+      "label": "PolyQon dashboard card",
+      "host": "polyqon-app",
+      "fallback": "stock card",
+      "slots": [
+        "icon",
+        "title",
+        "value",
+        "meta",
+        "action"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "padding",
+        "gap",
+        "iconSize",
+        "labelAlign",
+        "order",
+        "animate"
+      ]
+    },
+    "polyqon.app.row": {
+      "label": "PolyQon module row",
+      "host": "polyqon-app",
+      "fallback": "stock row",
+      "slots": [
+        "icon",
+        "label",
+        "value",
+        "chevron"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "gap",
+        "iconSize",
+        "order"
+      ]
+    },
+    "polyqon.app.header": {
+      "label": "PolyQon header",
+      "host": "polyqon-app",
+      "fallback": "stock header",
+      "slots": [
+        "wordmark",
+        "status",
+        "action"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "borderAlpha",
+        "padding",
+        "font",
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textGradient"
+      ]
+    },
+    "polyqon.app.tabbar": {
+      "label": "PolyQon tab bar",
+      "host": "polyqon-app",
+      "fallback": "stock tab bar",
+      "slots": [
+        "tabs",
+        "indicator"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "animate"
+      ]
+    },
+    "polyqon.app.dock": {
+      "label": "PolyQon floating dock",
+      "host": "polyqon-app",
+      "fallback": "stock dock",
+      "slots": [
+        "items",
+        "activePill"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "padding",
+        "iconSize",
+        "animate"
+      ]
+    },
+    "polyqon.app.chip": {
+      "label": "PolyQon chip",
+      "host": "polyqon-app",
+      "fallback": "stock chip",
+      "slots": [
+        "label",
+        "icon"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "font",
+        "fontSize",
+        "fontWeight"
+      ]
+    },
+    "polyqon.app.toggle": {
+      "label": "PolyQon toggle",
+      "host": "polyqon-app",
+      "fallback": "stock toggle",
+      "slots": [
+        "track",
+        "thumb"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "gradientAngle",
+        "tint",
+        "trackHeight",
+        "thumbSize",
+        "animate"
+      ]
+    },
+    "polyqon.app.slider": {
+      "label": "PolyQon slider",
+      "host": "polyqon-app",
+      "fallback": "stock slider",
+      "slots": [
+        "track",
+        "fill",
+        "thumb"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "gradientAngle",
+        "tint",
+        "trackHeight",
+        "thumbSize"
+      ]
+    },
+    "polyqon.app.preset_tile": {
+      "label": "PolyQon preset tile",
+      "host": "polyqon-app",
+      "fallback": "stock preset tile",
+      "slots": [
+        "swatch",
+        "label",
+        "check"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "font",
+        "fontSize",
+        "labelAlign"
+      ]
+    },
+    "polyqon.app.community_card": {
+      "label": "PolyQon community card",
+      "host": "polyqon-app",
+      "fallback": "stock community card",
+      "slots": [
+        "preview",
+        "author",
+        "title",
+        "actions"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "padding",
+        "gap",
+        "font",
+        "fontSize",
+        "order"
+      ]
+    },
+    "polyqon.app.search": {
+      "label": "PolyQon search field",
+      "host": "polyqon-app",
+      "fallback": "stock search",
+      "slots": [
+        "icon",
+        "placeholder",
+        "clear"
+      ],
+      "props": [
+        "fill",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "font",
+        "fontSize"
+      ]
+    },
+    "polyqon.app.empty_state": {
+      "label": "PolyQon empty state",
+      "host": "polyqon-app",
+      "fallback": "stock empty state",
+      "slots": [
+        "art",
+        "title",
+        "body",
+        "action"
+      ],
+      "props": [
+        "tint",
+        "glyph",
+        "font",
+        "fontSize",
+        "fontWeight",
+        "padding",
+        "gap"
+      ]
+    },
+    "polyqon.sysui.statusbar.clock": {
+      "label": "Status bar clock face",
+      "host": "polyqon-module",
+      "fallback": "stock clock",
+      "slots": [
+        "glyphs"
+      ],
+      "props": [
+        "font",
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textGradient",
+        "gradientAngle",
+        "tint"
+      ],
+      "doc": "Example object: a font/gradient designer for the status-bar clock. Text only — no layout control over the status bar itself."
+    },
+    "polyqon.sysui.notification.card": {
+      "label": "Notification card",
+      "host": "polyqon-module",
+      "fallback": "stock notification",
+      "slots": [
+        "surface",
+        "rim",
+        "icon",
+        "title",
+        "body"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "padding",
+        "blur",
+        "opacity"
+      ]
+    },
+    "polyqon.sysui.qs.tile": {
+      "label": "Quick settings tile",
+      "host": "polyqon-module",
+      "fallback": "stock tile",
+      "slots": [
+        "surface",
+        "icon",
+        "label"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "tint",
+        "iconSize",
+        "fontSize",
+        "fontWeight"
+      ]
+    },
+    "polyqon.sysui.brightness.slider": {
+      "label": "Brightness slider",
+      "host": "polyqon-module",
+      "fallback": "stock slider",
+      "slots": [
+        "track",
+        "fill",
+        "thumb"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "gradientAngle",
+        "tint",
+        "corner",
+        "trackHeight",
+        "thumbSize"
+      ]
+    },
+    "polyqon.sysui.volume.panel": {
+      "label": "Volume panel",
+      "host": "polyqon-module",
+      "fallback": "stock panel",
+      "slots": [
+        "surface",
+        "track",
+        "icon"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "tint",
+        "trackHeight",
+        "padding"
+      ]
+    },
+    "polyqon.sysui.lockscreen.clock": {
+      "label": "Lockscreen clock",
+      "host": "polyqon-module",
+      "fallback": "stock clock",
+      "slots": [
+        "glyphs",
+        "date"
+      ],
+      "props": [
+        "font",
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textGradient",
+        "gradientAngle",
+        "tint"
+      ]
+    },
+    "polyqon.sysui.nav.pill": {
+      "label": "Navigation pill",
+      "host": "polyqon-module",
+      "fallback": "stock nav bar",
+      "slots": [
+        "pill"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "opacity"
+      ]
+    },
+    "polyqon.sysui.bootanim": {
+      "label": "Boot animation",
+      "host": "polyqon-module",
+      "fallback": "stock boot animation",
+      "slots": [
+        "boot",
+        "loop"
+      ],
+      "props": [
+        "glyph",
+        "background",
+        "qmgLoop"
+      ],
+      "doc": "QMG is proprietary: only packs produced by Theme Designer are accepted. The loop part is mandatory — a missing loop is a boot risk."
+    },
+    "hub.hero_card": {
+      "label": "Hub hero card",
+      "host": "unbolt-hub",
+      "fallback": "stock hero",
+      "slots": [
+        "title",
+        "body",
+        "action",
+        "art"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "padding",
+        "gap",
+        "font",
+        "fontSize",
+        "textGradient"
+      ]
+    },
+    "hub.tool_card": {
+      "label": "Hub tool card",
+      "host": "unbolt-hub",
+      "fallback": "stock tool card",
+      "slots": [
+        "icon",
+        "title",
+        "meta",
+        "chevron"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "gap",
+        "iconSize",
+        "order"
+      ]
+    },
+    "hub.section_label": {
+      "label": "Hub section label",
+      "host": "unbolt-hub",
+      "fallback": "stock label",
+      "slots": [
+        "text"
+      ],
+      "props": [
+        "tint",
+        "font",
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textGradient"
+      ]
+    },
+    "hub.tab_strip": {
+      "label": "Hub tab strip",
+      "host": "unbolt-hub",
+      "fallback": "stock tab strip",
+      "slots": [
+        "tabs",
+        "indicator"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "corner",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "animate"
+      ]
+    },
+    "hub.dock": {
+      "label": "Hub dock",
+      "host": "unbolt-hub",
+      "fallback": "stock dock",
+      "slots": [
+        "items",
+        "activePill"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "iconSize",
+        "animate"
+      ]
+    },
+    "hub.wordmark": {
+      "label": "Hub wordmark",
+      "host": "unbolt-hub",
+      "fallback": "stock wordmark",
+      "slots": [
+        "text",
+        "badge"
+      ],
+      "props": [
+        "font",
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textGradient",
+        "gradientAngle",
+        "tint"
+      ]
+    },
+    "manager.screen_card": {
+      "label": "Manager screen card",
+      "host": "unbolt-manager",
+      "fallback": "stock card",
+      "slots": [
+        "title",
+        "body",
+        "actions"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "padding",
+        "gap",
+        "font",
+        "fontSize"
+      ]
+    },
+    "manager.action_tile": {
+      "label": "Manager action tile",
+      "host": "unbolt-manager",
+      "fallback": "stock tile",
+      "slots": [
+        "icon",
+        "label",
+        "state"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "iconSize",
+        "fontSize"
+      ]
+    },
+    "manager.root_pill": {
+      "label": "Manager root status pill",
+      "host": "unbolt-manager",
+      "fallback": "stock pill",
+      "slots": [
+        "dot",
+        "label"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "tint",
+        "fontSize",
+        "fontWeight"
+      ]
+    },
+    "manager.accent_swatch": {
+      "label": "Manager accent swatch",
+      "host": "unbolt-manager",
+      "fallback": "stock swatch",
+      "slots": [
+        "swatch",
+        "check"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "shape",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth"
+      ]
+    },
+    "manager.switch_row": {
+      "label": "Manager switch row",
+      "host": "unbolt-manager",
+      "fallback": "stock row",
+      "slots": [
+        "label",
+        "summary",
+        "switch"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "gap",
+        "tint",
+        "fontSize"
+      ]
+    },
+    "manager.diag_row": {
+      "label": "Manager diagnostics row",
+      "host": "unbolt-manager",
+      "fallback": "stock row",
+      "slots": [
+        "key",
+        "value",
+        "state"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "font",
+        "fontSize",
+        "tint"
+      ]
+    },
+    "home.appicon": {
+      "label": "Home app icon",
+      "host": "unbolt-home",
+      "fallback": "stock icon",
+      "slots": [
+        "background",
+        "foreground",
+        "monochrome"
+      ],
+      "props": [
+        "shape",
+        "corner",
+        "glyph",
+        "background",
+        "iconScale",
+        "monochrome",
+        "tint",
+        "gradient",
+        "gradientAngle"
+      ],
+      "doc": "Home applies only accent and corner scale from a pack; surface and text stay with the preset."
+    },
+    "home.label": {
+      "label": "Home icon label",
+      "host": "unbolt-home",
+      "fallback": "stock label",
+      "slots": [
+        "text"
+      ],
+      "props": [
+        "font",
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textGradient",
+        "tint"
+      ],
+      "doc": "Home applies only accent and corner scale from a pack; surface and text stay with the preset."
+    },
+    "home.dock": {
+      "label": "Home dock",
+      "host": "unbolt-home",
+      "fallback": "stock dock",
+      "slots": [
+        "surface",
+        "icons"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "blur",
+        "padding",
+        "iconSize"
+      ],
+      "doc": "Home applies only accent and corner scale from a pack; surface and text stay with the preset."
+    },
+    "home.page_dots": {
+      "label": "Home page dots",
+      "host": "unbolt-home",
+      "fallback": "stock dots",
+      "slots": [
+        "active",
+        "inactive"
+      ],
+      "props": [
+        "tint",
+        "fill",
+        "opacity",
+        "thumbSize"
+      ],
+      "doc": "Home applies only accent and corner scale from a pack; surface and text stay with the preset."
+    },
+    "home.folder": {
+      "label": "Home folder",
+      "host": "unbolt-home",
+      "fallback": "stock folder",
+      "slots": [
+        "surface",
+        "preview",
+        "label"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "padding",
+        "iconSize"
+      ],
+      "doc": "Home applies only accent and corner scale from a pack; surface and text stay with the preset."
+    },
+    "home.widget_frame": {
+      "label": "Home widget frame",
+      "host": "unbolt-home",
+      "fallback": "stock widget frame",
+      "slots": [
+        "surface",
+        "content"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "padding",
+        "blur"
+      ],
+      "doc": "Home applies only accent and corner scale from a pack; surface and text stay with the preset."
+    },
+    "home.search": {
+      "label": "Home search bar",
+      "host": "unbolt-home",
+      "fallback": "stock search",
+      "slots": [
+        "icon",
+        "placeholder",
+        "mic"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "padding",
+        "font",
+        "fontSize",
+        "tint"
+      ],
+      "doc": "Home applies only accent and corner scale from a pack; surface and text stay with the preset."
+    },
+    "desktop.page_card": {
+      "label": "Desktop page card",
+      "host": "unbolt-desktop",
+      "fallback": "stock card",
+      "slots": [
+        "title",
+        "body",
+        "action"
+      ],
+      "props": [
+        "fill",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "padding",
+        "font",
+        "fontSize"
+      ]
+    },
+    "desktop.dock": {
+      "label": "Desktop dock",
+      "host": "unbolt-desktop",
+      "fallback": "stock dock",
+      "slots": [
+        "items",
+        "activePill"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "gradientAngle",
+        "corner",
+        "borderColor",
+        "borderAlpha",
+        "borderWidth",
+        "shadow",
+        "iconSize",
+        "animate"
+      ]
+    },
+    "desktop.tab_rail": {
+      "label": "Desktop tab rail",
+      "host": "unbolt-desktop",
+      "fallback": "stock rail",
+      "slots": [
+        "tabs",
+        "indicator"
+      ],
+      "props": [
+        "fill",
+        "fillAlpha",
+        "gradient",
+        "corner",
+        "borderAlpha",
+        "padding",
+        "animate"
+      ]
+    }
+  }
+}

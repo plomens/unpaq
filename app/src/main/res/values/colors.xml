@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ub_bg">#0A0C14</color>
+    <color name="ub_accent">#6F8CFF</color>
+    <!-- Family BoltSplash stage: same dark base Hub/Dev/Manager open on. -->
+    <color name="splash_background">#010208</color>
+</resources>

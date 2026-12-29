@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The Unbolt family splash mark: the filled bolt in family blue.
+     Same 128-box polygon as BoltSplashView.BOLT and the suite splash_bolt.xml. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp" android:height="128dp"
+    android:viewportWidth="128" android:viewportHeight="128">
+  <path android:pathData="M76,6 L32,66 L58,66 L52,122 L96,62 L70,62 Z"
+      android:fillColor="#6F8CFF"/>
+</vector>
